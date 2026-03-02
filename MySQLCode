@@ -1,0 +1,40 @@
+mysql> CREATE DATABASE studentdb;
+ERROR 1007 (HY000): Can't create database 'studentdb'; database exists
+mysql> USE studentdb;
+Database changed
+mysql> CREATE TABLE students (
+    ->     id INT AUTO_INCREMENT PRIMARY KEY,
+    ->     name VARCHAR(50),
+    ->     age INT
+    -> );
+Query OK, 0 rows affected (0.005 sec)
+
+mysql> INSERT INTO students (name, age) VALUES ('Rahul', 21);
+Query OK, 1 row affected (0.004 sec)
+
+mysql> INSERT INTO students (name, age) VALUES ('Ayman', 20);
+Query OK, 1 row affected (0.001 sec)
+
+mysql> SELECT * FROM students;
++----+-------+------+
+| id | name  | age  |
++----+-------+------+
+|  1 | Rahul |   21 |
+|  2 | Ayman |   20 |
++----+-------+------+
+2 rows in set (0.000 sec)
+
+mysql> USE studentdb;
+Database changed
+mysql> SELECT*FROM students;
++----+-------+------+
+| id | name  | age  |
++----+-------+------+
+|  1 | Rahul |   21 |
+|  2 | Ayman |   20 |
++----+-------+------+
+2 rows in set (0.001 sec)
+
+mysql> mysql -u root -p
+    -> scet@123
+    -> 
